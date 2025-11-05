@@ -1,0 +1,18 @@
+
+services:
+  todo-frontend:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_DOCKER_ENV=true
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    external: true
